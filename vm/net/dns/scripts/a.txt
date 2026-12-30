@@ -1,0 +1,76 @@
+q ok-1.lab.test 1
+q ok-1.lab.test 1
+q ok-1.lab.test 28
+q OK-1.lab.test. 1
+s 2500
+q ok-1.lab.test 1
+q short-1.lab.test 1
+s 1500
+q short-1.lab.test 1
+s 2500
+q short-1.lab.test 1
+q mixed-1.lab.test 1
+s 1000
+q mixed-1.lab.test 1
+s 2000
+q mixed-1.lab.test 1
+q zero-1.lab.test 1
+q zero-1.lab.test 1
+q long-1.lab.test 1
+q nx-1.lab.test 1
+q nx-1.lab.test 1
+q nx-1.lab.test 28
+q nx3-1.lab.test 1
+s 1500
+q nx3-1.lab.test 1
+s 2500
+q nx3-1.lab.test 1
+q nxbare-1.lab.test 1
+q nxbare-1.lab.test 1
+q nodata-1.lab.test 1
+q nodata-1.lab.test 1
+q nodatabare-1.lab.test 1
+q nodatabare-1.lab.test 1
+q servfail-1.lab.test 1
+q servfail-1.lab.test 1
+q servfail1-1.lab.test 1
+q refused-1.lab.test 1
+q refused1-1.lab.test 1
+q notimp-1.lab.test 1
+q formerr-1.lab.test 1
+q wrongid-1.lab.test 1
+q wrongname-1.lab.test 1
+q garbage-1.lab.test 1
+q tc-1.lab.test 1
+q big-1.lab.test 1
+q tcdead-1.lab.test 1
+q alias-1.lab.test 1
+q alias-1.lab.test 1
+q ok-target.lab.test 1
+q bare-1.lab.test 1
+q chain-1.lab.test 1
+q loop-1.lab.test 1
+q many-1.lab.test 1
+q many-1.lab.test 1
+q stray-1.lab.test 1
+q other.lab.test 1
+q alias-2.lab.test 5
+q ok-2.lab.test 15
+q ok-2.lab.test 16
+q ok-2.lab.test 33
+p ok-3.lab.test 4
+p slow-3.lab.test 4
+g ok-4.lab.test 0
+g only4-4.lab.test 0
+g only6-4.lab.test 0
+g nx-4.lab.test 0
+g nodata-4.lab.test 0
+g alias-4.lab.test 0
+g ok-4.lab.test 2
+q ok-5.lab.test 1 8
+q ok-5.lab.test 1 10
+q ok-5.lab.test 1 8
+q ok-5.lab.test 1 2
+flush
+q ok-1.lab.test 1
+q nx-1.lab.test 1

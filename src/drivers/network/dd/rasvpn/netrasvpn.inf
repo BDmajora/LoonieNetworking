@@ -1,0 +1,68 @@
+; PROJECT:     LiberNT VPN tunnel adapter
+; LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+; PURPOSE:     Installs the adapter the Remote Access Connection Manager creates for each connection
+; COPYRIGHT:   Copyright 2026 LiberNT
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %LiberNT%
+DriverVer   = 12/30/2026,1.0.0.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%LiberNT% = Models,NTx86,NTamd64,NTARM64
+
+[Models]
+%RasVpn.DeviceDesc% = RasVpn.ndi, ROOT\RASVPN
+
+[Models.NTx86]
+%RasVpn.DeviceDesc% = RasVpn.ndi, ROOT\RASVPN
+
+[Models.NTamd64]
+%RasVpn.DeviceDesc% = RasVpn.ndi, ROOT\RASVPN
+
+[Models.NTARM64]
+%RasVpn.DeviceDesc% = RasVpn.ndi, ROOT\RASVPN
+
+[RasVpn.ndi]
+Characteristics    = 0x9    ; NCF_VIRTUAL | NCF_HIDDEN
+*IfType            = 23     ; IF_TYPE_PPP
+*MediaType         = 19     ; NdisMediumIP
+*PhysicalMediaType = 0
+AddReg             = RasVpn.reg
+CopyFiles          = RasVpn.CopyFiles
+
+[RasVpn.ndi.Services]
+AddService = rasvpn, 2, RasVpn.Service
+
+[RasVpn.reg]
+HKR, Ndi,            Service,    0, "rasvpn"
+HKR, Ndi\Interfaces, UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces, LowerRange, 0, "nolower"
+
+[RasVpn.CopyFiles]
+rasvpn.sys
+
+[RasVpn.Service]
+DisplayName    = %RasVpn.ServiceDesc%
+ServiceType    = 1      ; SERVICE_KERNEL_DRIVER
+StartType      = 3      ; SERVICE_DEMAND_START
+ErrorControl   = 1      ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\rasvpn.sys
+LoadOrderGroup = NDIS
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+rasvpn.sys = 1
+
+[Strings]
+LiberNT            = "LiberNT Team"
+RasVpn.DeviceDesc  = "LiberNT VPN Tunnel Adapter"
+RasVpn.ServiceDesc = "LiberNT VPN Tunnel Driver"
+DiskName           = "LiberNT VPN Tunnel Driver Installation Disk"

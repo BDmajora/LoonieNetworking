@@ -1,0 +1,144 @@
+s good.lab.test 8440
+h good.lab.test 8440
+s good.lab.test 8441
+h good.lab.test 8441
+s good.lab.test 8442
+h good.lab.test 8442
+s good.lab.test 8443
+h good.lab.test 8443
+s good.lab.test 8444
+h good.lab.test 8444
+s goodec.lab.test 8445
+h goodec.lab.test 8445
+s goodec.lab.test 8446
+h goodec.lab.test 8446
+s expired.lab.test 8447
+h expired.lab.test 8447
+s future.lab.test 8448
+h future.lab.test 8448
+s cnonly.lab.test 8449
+h cnonly.lab.test 8449
+s clientonly.lab.test 8450
+h clientonly.lab.test 8450
+s noeku.lab.test 8451
+h noeku.lab.test 8451
+s sha1.lab.test 8452
+h sha1.lab.test 8452
+s small.lab.test 8453
+h small.lab.test 8453
+s constrained.lab.test 8454
+h constrained.lab.test 8454
+s unknown.lab.test 8455
+h unknown.lab.test 8455
+s revoked.lab.test 8456
+h revoked.lab.test 8456
+s crlok.lab.test 8457
+h crlok.lab.test 8457
+s nocrl.lab.test 8458
+h nocrl.lab.test 8458
+s aia.lab.test 8459
+h aia.lab.test 8459
+s self.lab.test 8460
+h self.lab.test 8460
+s good.lab.test 8461
+h good.lab.test 8461
+s good.lab.test 8462
+h good.lab.test 8462
+s good.lab.test 8463
+h good.lab.test 8463
+s good.lab.test 8464
+h good.lab.test 8464
+s good.lab.test 8465
+h good.lab.test 8465
+s good.lab.test 8466
+h good.lab.test 8466
+s good.lab.test 8467
+h good.lab.test 8467
+s goodec.lab.test 8468
+h goodec.lab.test 8468
+s good.lab.test 8469
+h good.lab.test 8469
+s good.lab.test 8470
+h good.lab.test 8470
+s good.lab.test 8471
+h good.lab.test 8471
+s good.lab.test 8472
+h good.lab.test 8472
+s good.lab.test 8473
+h good.lab.test 8473
+s good.lab.test 8474
+h good.lab.test 8474
+s good.lab.test 8475
+h good.lab.test 8475
+s good.lab.test 8476
+h good.lab.test 8476
+s good.lab.test 8477
+h good.lab.test 8477
+s good.lab.test 8478
+h good.lab.test 8478
+s good.lab.test 8479
+h good.lab.test 8479
+s good.lab.test 8480
+h good.lab.test 8480
+s good.lab.test 8481
+h good.lab.test 8481
+s good.lab.test 8482
+h good.lab.test 8482
+s good.lab.test 8483
+h good.lab.test 8483
+s good.lab.test 8484
+h good.lab.test 8484
+s good.lab.test 8485
+h good.lab.test 8485
+s good.lab.test 8486
+h good.lab.test 8486
+sa good.lab.test 8440
+sa good.lab.test 8442
+sa good.lab.test 8473
+sa good.lab.test 8474
+sa good.lab.test 8475
+s good.lab.test 8440 800
+s good.lab.test 8440 2000
+s good.lab.test 8440 a00
+s good.lab.test 8440 2800
+s good.lab.test 8440 80
+s good.lab.test 8440 200
+s good.lab.test 8444 a80
+s good.lab.test 8443 200
+s x.wild.lab.test 8440
+s a.b.wild.lab.test 8440
+s GOOD.lab.test 8440
+s wrong.lab.test 8440
+s 10.9.0.1 8440
+h 10.9.0.1 8440
+h x.wild.lab.test 8440
+h a.b.wild.lab.test 8440
+h GOOD.lab.test 8440
+v revoked.lab.test 8456
+hr revoked.lab.test 8456
+v crlok.lab.test 8457
+hr crlok.lab.test 8457
+v nocrl.lab.test 8458
+hr nocrl.lab.test 8458
+v good.lab.test 8440
+hr good.lab.test 8440
+c good.lab.test 8476
+cn good.lab.test 8476
+cm good.lab.test 8476
+c good.lab.test 8477
+cn good.lab.test 8477
+cm good.lab.test 8477
+c good.lab.test 8478
+cn good.lab.test 8478
+cm good.lab.test 8478
+h expired.lab.test 8447 3300
+h self.lab.test 8460 3300
+h unknown.lab.test 8455 3300
+h cnonly.lab.test 8449 3300
+h clientonly.lab.test 8450 3300
+h constrained.lab.test 8454 3300
+h good.lab.test 8440 3300
+h good.lab.test 8441 0 800
+h good.lab.test 8442 0 2000
+h good.lab.test 8440 0 2800
+h good.lab.test 8444 0 2a80

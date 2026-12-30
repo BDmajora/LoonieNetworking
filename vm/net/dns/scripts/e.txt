@@ -1,0 +1,95 @@
+B
+w types-1.lab.test 10
+w types-1.lab.test 11
+w types-1.lab.test 13
+w types-1.lab.test 14
+w types-1.lab.test 17
+w types-1.lab.test 18
+w types-1.lab.test 19
+w types-1.lab.test 20
+w types-1.lab.test 21
+w types-1.lab.test 24
+w types-1.lab.test 25
+w types-1.lab.test 29
+w types-1.lab.test 30
+w types-1.lab.test 34
+w types-1.lab.test 35
+w types-1.lab.test 39
+w types-1.lab.test 40
+w types-1.lab.test 43
+w types-1.lab.test 44
+w types-1.lab.test 46
+w types-1.lab.test 47
+w types-1.lab.test 48
+w types-1.lab.test 50
+w types-1.lab.test 51
+w types-1.lab.test 52
+w types-1.lab.test 257
+ex. types-1.lab.test 35 400000000000000
+ex. types-1.lab.test 43 400000000000000
+ex. types-1.lab.test 46 400000000000000
+ex. types-1.lab.test 47 400000000000000
+ex. types-1.lab.test 48 400000000000000
+ex. types-1.lab.test 50 400000000000000
+ex. types-1.lab.test 51 400000000000000
+ex. types-1.lab.test 52 400000000000000
+ex. types-1.lab.test 257 400000000000000
+ex. types-1.lab.test 24 400000000000000
+ex. types-1.lab.test 39 400000000000000
+ex. ok-1.lab.test 1 0
+ex. https-1.lab.test 65 400000000000000
+ex. https2-1.lab.test 65 400000000000000
+ex. https-1.lab.test 65 0
+exX ok-2.lab.test 1 0
+exX ok-2.lab.test 1 0
+exX nx-1.lab.test 1 0
+exS ok-3.lab.test 1 0
+exS ok-1.lab.test 1 0
+exC drop-1.lab.test 1 0
+exV ok-1.lab.test 1 0
+exR ok-1.lab.test 1 0
+exX ok_bad,name.lab.test 1 0
+ex. ok-1.lab.test 1 8
+w ok-1.lab.test. 1
+w _srv._tcp.ok-1.lab.test 1
+w _ok.lab.test 1
+w ok_.lab.test 1
+w ok-.lab.test 1
+w -ok.lab.test 1
+w ok..lab.test 1
+w .ok.lab.test 1
+w ok-a,b.lab.test 1
+w ok-a/b.lab.test 1
+w *.lab.test 1
+w ok-bücher.lab.test 1
+w bücher.lab.test 1
+w ok-münchen.bücher.test 1
+w ok-ÄÖ.lab.test 1
+w ok-UPPER.lab.test 1
+w 127.0.0.1 1
+w 1.2.3.4 1
+w ::1 1
+w 10.0.0 1
+w localhost 1
+w foo.localhost 1
+w ok-1.local 1
+w ok-1 1
+w ok-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.lab.test 1
+w ok-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.lab.test 1
+w ok-%41.lab.test 1
+w ok-a@b.lab.test 1
+w ok-a&b.lab.test 1
+w ok-xn--bcher-kva.lab.test 1
+w wpad.lab.test 1
+w _sip._udp.ok-1.lab.test 33
+w a.lab.test@x 16
+q ok-20.lab.test 1 2
+q tc-1.lab.test 1 1
+q tc-2.lab.test 1
+q big-1.lab.test 1 1
+q big-2.lab.test 1
+q ok-21.lab.test 1 1000
+q ok-1 1 1000
+q ok-22.lab.test 1 2000000
+q ok-23.lab.test 1 4000
+q ok-24.lab.test 28 4000

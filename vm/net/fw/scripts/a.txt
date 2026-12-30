@@ -1,0 +1,336 @@
+== defaults
+dump
+set nonotify 1
+w 1500
+listen 5001
+listen 5003
+w 1500
+p tcp ME 5001
+p tcp ME 5002
+p udp ME 5001
+p udp ME 5002
+p ping ME
+p ping ME - 13
+p tcp ME6 5001
+p tcp ME6 5002
+p udp ME6 5001
+p ping ME6
+p ping ME6L
+p tcp ME6L 5001
+out tcp 10.9.0.1 7000
+out tcp fd09::1 7000
+out udp 10.9.0.1 6000 0 - 0
+out udp fd09::1 6000 0 - 0
+out ping 10.9.0.1 0
+out ping fd09::1 0
+== allow port
+rule proto=6 lp=5001
+rule proto=17 lp=5001
+w 1500
+p tcp ME 5001
+p tcp ME 5002
+p tcp ME 5003
+p udp ME 5001
+p udp ME 5003
+p tcp ME6 5001
+p tcp ME6L 5001
+p udp ME6 5001
+del
+w 1500
+p tcp ME 5001
+== allow closed port
+rule proto=6 lp=5002
+rule proto=17 lp=5002
+w 1500
+p tcp ME 5002
+p udp ME 5002
+p tcp ME6 5002
+p udp ME6 5002
+del
+== allow app
+rule app=self
+w 1500
+p tcp ME 5001
+p tcp ME 5003
+p udp ME 5001
+p tcp ME6 5001
+p ping ME
+del
+== allow app and port
+rule app=self proto=6 lp=5003
+w 1500
+p tcp ME 5001
+p tcp ME 5003
+del
+== block wins
+rule proto=6 lp=5001
+rule act=block proto=6 lp=5001 ra=10.9.0.77
+w 1500
+p tcp ME 5001
+p tcp ME 5001 10.9.0.77
+del
+== port ranges and lists
+rule proto=6 lp=4000-5001,5003
+w 1500
+p tcp ME 5001
+p tcp ME 5002
+p tcp ME 5003
+del
+== remote port
+rule proto=6 lp=5001 rp=3333
+w 1500
+p tcp ME 5001
+p tcp ME 5001 - 3333
+del
+== disabled rule
+rule proto=6 lp=5001 en=0
+w 1500
+p tcp ME 5001
+del
+== other profile
+rule proto=6 lp=5001 prof=other
+w 1500
+p tcp ME 5001
+del
+== current profile
+rule proto=6 lp=5001 prof=cur
+w 1500
+p tcp ME 5001
+del
+== remote local subnet
+sh route add 10.77.0.0 mask 255.255.0.0 10.9.0.1 >nul
+rule proto=6 lp=5001 ra=LocalSubnet
+w 1500
+p tcp ME 5001
+p tcp ME 5001 10.77.0.5
+p tcp ME6 5001
+p tcp ME6L 5001
+p tcp ME6 5001 fd77::5
+del
+rule proto=6 lp=5001
+w 1500
+p tcp ME 5001 10.77.0.5
+p tcp ME6 5001 fd77::5
+del
+== remote range
+rule proto=6 lp=5001 ra=10.9.0.1-10.9.0.5
+w 1500
+p tcp ME 5001
+p tcp ME 5001 10.9.0.77
+p tcp ME6 5001
+del
+== remote list with masks
+rule proto=6 lp=5001 ra=10.77.0.0/16,10.9.0.77/255.255.255.255
+w 1500
+p tcp ME 5001
+p tcp ME 5001 10.9.0.77
+p tcp ME 5001 10.77.0.5
+del
+== remote v6 prefix
+rule proto=6 lp=5001 ra=fd77::/64
+w 1500
+p tcp ME 5001
+p tcp ME6 5001
+p tcp ME6 5001 fd77::5
+del
+== remote dns
+rule proto=6 lp=5001 ra=DNS
+w 1500
+p tcp ME 5001
+p tcp ME 5001 10.9.0.77
+del
+== remote gateway
+rule proto=6 lp=5001 ra=DefaultGateway
+w 1500
+p tcp ME 5001
+p tcp ME 5001 10.9.0.77
+del
+== remote dhcp
+rule proto=6 lp=5001 ra=DHCP
+w 1500
+p tcp ME 5001
+p tcp ME 5001 10.9.0.77
+del
+== local address
+rule proto=6 lp=5001 la=10.1.2.3
+w 1500
+p tcp ME 5001
+del
+== local subnet scope of the machine
+rule proto=6 lp=5001 la=10.9.0.0/24
+w 1500
+p tcp ME 5001
+p tcp ME6 5001
+del
+== interface type lan
+rule proto=6 lp=5001 iftype=Lan
+w 1500
+p tcp ME 5001
+del
+== interface type wireless
+rule proto=6 lp=5001 iftype=Wireless
+w 1500
+p tcp ME 5001
+del
+== echo allowed
+rule proto=1 icmp=8:*
+rule proto=58 icmp=128:*
+w 1500
+p ping ME
+p ping ME - 13
+p ping ME6
+p ping ME6L
+del
+== all icmp
+rule proto=1
+w 1500
+p ping ME
+p ping ME - 13
+del
+== everything
+rule dir=in
+w 1500
+p tcp ME 5001
+p tcp ME 5002
+p udp ME 5001
+p udp ME 5002
+p ping ME
+p tcp ME6 5001
+del
+== wrong service
+rule app=self svc=Dnscache
+w 1500
+p tcp ME 5001
+del
+== allow all inbound
+set in 1
+w 1500
+p tcp ME 5001
+p tcp ME 5002
+p udp ME 5001
+p udp ME 5002
+p ping ME
+p tcp ME6 5002
+rule act=block proto=6 lp=5001
+w 1500
+p tcp ME 5001
+p tcp ME6 5001
+del
+set in 0
+== block all inbound
+rule proto=6 lp=5001
+set blockall 1
+w 1500
+p tcp ME 5001
+out udp 10.9.0.1 6000 0 - 0
+set blockall 0
+w 1500
+p tcp ME 5001
+del
+== off
+set enabled 0
+w 1500
+p tcp ME 5001
+p tcp ME 5002
+p udp ME 5002
+p ping ME
+p tcp ME6 5002
+p udp ME6 5002
+rule act=block proto=6 lp=5001
+w 1500
+p tcp ME 5001
+del
+set enabled 1
+w 1500
+p tcp ME 5001
+== outbound block
+rule dir=out act=block proto=6 rp=7000
+rule dir=out act=block proto=17 rp=6000
+rule dir=out act=block proto=1 icmp=8:*
+rule dir=out act=block proto=58 icmp=128:*
+w 1500
+out tcp 10.9.0.1 7000
+out tcp 10.9.0.1 7001
+out tcp fd09::1 7000
+out tcp fd09::1 7001
+out udp 10.9.0.1 6000 0 - 0
+out udp fd09::1 6000 0 - 0
+out ping 10.9.0.1 0
+out ping fd09::1 0
+del
+== outbound blocked by default
+set out 0
+w 1500
+out tcp 10.9.0.1 7000
+out udp 10.9.0.1 6000 0 - 0
+out ping 10.9.0.1 0
+out tcp 127.0.0.1 5001
+out tcp fd09::1 7000
+rule dir=out proto=6 rp=7000
+w 1500
+out tcp 10.9.0.1 7000
+out tcp 10.9.0.1 7001
+rule dir=out act=block proto=6 rp=7000 ra=10.9.0.1
+w 1500
+out tcp 10.9.0.1 7000
+del
+set out 1
+== loopback
+rule act=block
+rule dir=out act=block ra=127.0.0.1
+w 1500
+out tcp 127.0.0.1 5001
+out udp 127.0.0.1 5001 0 - 0
+del
+== answers to datagrams
+w 1500
+out udp 10.9.0.1 6000 0 - 0
+out udp 10.9.0.1 6000 0 - 6005
+out udp 10.9.0.1 6000 0 10.9.0.77 6000
+out udp 10.9.0.1 6000 20000 - 0
+out udp 10.9.0.1 6000 50000 - 0
+out udp 10.9.0.1 6000 70000 - 0
+out udp fd09::1 6000 50000 - 0
+== answers to multicast and broadcast
+sh route add 239.9.9.9 mask 255.255.255.255 0.0.0.0 if 1 >nul
+sh route delete 239.9.9.9 >nul
+sh route add 239.9.9.9 mask 255.255.255.255 10.9.0.1 metric 1 >nul
+out udp 239.9.9.9 6001 0 10.9.0.1 6001
+out udp 239.9.9.9 6001 0 10.9.0.1 6005
+out udp 239.9.9.9 6001 0 10.9.0.77 6001
+out udp 239.9.9.9 6001 2000 10.9.0.1 6001
+out udp 239.9.9.9 6001 5000 10.9.0.1 6001
+out udp 10.9.0.255 6001 0 10.9.0.1 6001
+out udp 10.9.0.255 6001 0 10.9.0.77 6005
+out udp 10.9.0.255 6001 5000 10.9.0.1 6001
+set nouni 1
+w 1500
+out udp 239.9.9.9 6001 0 10.9.0.1 6001
+out udp 10.9.0.255 6001 0 10.9.0.1 6001
+out udp 10.9.0.1 6000 0 - 0
+set nouni 0
+== open connection and a new block rule
+rule proto=6 lp=5001
+w 1500
+p keep ME 5001
+p use
+rule act=block proto=6 lp=5001
+w 1500
+p use
+p tcp ME 5001
+del
+w 1500
+p use
+mine
+== listening with notifications on
+set nonotify 0
+w 1500
+listen 5010
+w 4000
+mine
+rule proto=6 lp=5010
+w 1500
+p tcp ME 5010
+del
+== end
+dump

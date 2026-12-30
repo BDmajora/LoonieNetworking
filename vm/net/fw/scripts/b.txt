@@ -1,0 +1,59 @@
+== defaults
+dump
+mine
+listen 5001
+listen 5003
+w 4000
+mine
+p tcp ME 5001
+p tcp ME 5002
+p udp ME 5001
+p udp ME 5002
+p ping ME
+p ping ME - 13
+p tcp ME6 5001
+p tcp ME6 5002
+p udp ME6 5001
+p ping ME6
+p ping ME6L
+p tcp ME6L 5001
+out tcp 10.9.0.1 7000
+out tcp fd09::1 7000
+out udp 10.9.0.1 6000 0 - 0
+out udp fd09::1 6000 0 - 0
+out ping 10.9.0.1 0
+out ping fd09::1 0
+== answers to datagrams
+w 1500
+out udp 10.9.0.1 6000 0 - 0
+out udp 10.9.0.1 6000 0 - 6005
+out udp 10.9.0.1 6000 0 10.9.0.77 6000
+out udp 10.9.0.1 6000 20000 - 0
+out udp 10.9.0.1 6000 50000 - 0
+out udp 10.9.0.1 6000 70000 - 0
+out udp fd09::1 6000 50000 - 0
+== answers to multicast and broadcast
+out udp 239.9.9.9 6001 0 10.9.0.1 6001
+out udp 239.9.9.9 6001 0 10.9.0.1 6005
+out udp 239.9.9.9 6001 0 10.9.0.77 6001
+out udp 239.9.9.9 6001 2000 10.9.0.1 6001
+out udp 239.9.9.9 6001 5000 10.9.0.1 6001
+out udp 10.9.0.255 6001 0 10.9.0.1 6001
+out udp 10.9.0.255 6001 0 10.9.0.77 6005
+out udp 10.9.0.255 6001 5000 10.9.0.1 6001
+== after the peer spoke first
+out udp 10.9.0.1 6000 0 - 0
+p udp ME 5001
+p ping ME
+out ping 10.9.0.1 0
+p ping ME
+== loopback
+out tcp 127.0.0.1 5001
+out udp 127.0.0.1 5001 0 - 0
+out ping 127.0.0.1 0
+out tcp 10.9.0.1 6666
+out tcp 10.9.0.77 7001
+== rules
+inbound
+== end
+dump

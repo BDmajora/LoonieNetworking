@@ -1,0 +1,201 @@
+q ok-1.lab.test 1
+q ok-1.lab.test 1
+q ok-1.lab.test 28
+q OK-1.lab.test. 1
+s 2500
+q ok-1.lab.test 1
+q short-1.lab.test 1
+s 1500
+q short-1.lab.test 1
+s 2500
+q short-1.lab.test 1
+q mixed-1.lab.test 1
+s 1000
+q mixed-1.lab.test 1
+s 2000
+q mixed-1.lab.test 1
+q zero-1.lab.test 1
+q zero-1.lab.test 1
+q long-1.lab.test 1
+q nx-1.lab.test 1
+q nx-1.lab.test 1
+q nx-1.lab.test 28
+q nx3-1.lab.test 1
+s 1500
+q nx3-1.lab.test 1
+s 2500
+q nx3-1.lab.test 1
+q nxbare-1.lab.test 1
+q nxbare-1.lab.test 1
+q nodata-1.lab.test 1
+q nodata-1.lab.test 1
+q nodatabare-1.lab.test 1
+q nodatabare-1.lab.test 1
+q servfail-1.lab.test 1
+q servfail-1.lab.test 1
+q servfail1-1.lab.test 1
+q refused-1.lab.test 1
+q refused1-1.lab.test 1
+q notimp-1.lab.test 1
+q formerr-1.lab.test 1
+q wrongid-1.lab.test 1
+q wrongname-1.lab.test 1
+q garbage-1.lab.test 1
+q tc-1.lab.test 1
+q big-1.lab.test 1
+q tcdead-1.lab.test 1
+q alias-1.lab.test 1
+q alias-1.lab.test 1
+q ok-target.lab.test 1
+q bare-1.lab.test 1
+q chain-1.lab.test 1
+q loop-1.lab.test 1
+q many-1.lab.test 1
+q many-1.lab.test 1
+q stray-1.lab.test 1
+q other.lab.test 1
+q alias-2.lab.test 5
+q ok-2.lab.test 15
+q ok-2.lab.test 16
+q ok-2.lab.test 33
+p ok-3.lab.test 4
+p slow-3.lab.test 4
+g ok-4.lab.test 0
+g only4-4.lab.test 0
+g only6-4.lab.test 0
+g nx-4.lab.test 0
+g nodata-4.lab.test 0
+g alias-4.lab.test 0
+g ok-4.lab.test 2
+q ok-5.lab.test 1 8
+q ok-5.lab.test 1 10
+q ok-5.lab.test 1 8
+q ok-5.lab.test 1 2
+flush
+q ok-1.lab.test 1
+q nx-1.lab.test 1
+flush
+q txt2-1.lab.test 16
+q txt3-1.lab.test 16
+q extra-1.lab.test 1
+q extra-1.lab.test 1
+q extra-1.lab.test 28
+g extra-1.lab.test 0
+q ok-1.lab.test 33
+q ok-1.lab.test 15
+q https-1.lab.test 65
+q https-1.lab.test 64
+q https2-1.lab.test 65
+q raw-1.lab.test 4711
+q raw-1.lab.test 99
+q ok-1.lab.test 255
+q bare-1.lab.test 1
+g bare-1.lab.test 0
+q nodata-1.lab.test 1
+q nodata-1.lab.test 6
+q tcdead-1.lab.test 1
+q tcdead-1.lab.test 1
+q single 1
+q _srv._tcp.ok-1.lab.test 33
+q -ok-1.lab.test 1
+q ok-1.lab.test 1 100
+q ok-1.lab.test 1 1
+q ok-1.lab.test 1 4
+q ok-1.lab.test 1 2
+q ok-9.lab.test 1 2
+flush
+B
+w types-1.lab.test 10
+w types-1.lab.test 11
+w types-1.lab.test 13
+w types-1.lab.test 14
+w types-1.lab.test 17
+w types-1.lab.test 18
+w types-1.lab.test 19
+w types-1.lab.test 20
+w types-1.lab.test 21
+w types-1.lab.test 24
+w types-1.lab.test 25
+w types-1.lab.test 29
+w types-1.lab.test 30
+w types-1.lab.test 34
+w types-1.lab.test 35
+w types-1.lab.test 39
+w types-1.lab.test 40
+w types-1.lab.test 43
+w types-1.lab.test 44
+w types-1.lab.test 46
+w types-1.lab.test 47
+w types-1.lab.test 48
+w types-1.lab.test 50
+w types-1.lab.test 51
+w types-1.lab.test 52
+w types-1.lab.test 257
+ex. types-1.lab.test 35 400000000000000
+ex. types-1.lab.test 43 400000000000000
+ex. types-1.lab.test 46 400000000000000
+ex. types-1.lab.test 47 400000000000000
+ex. types-1.lab.test 48 400000000000000
+ex. types-1.lab.test 50 400000000000000
+ex. types-1.lab.test 51 400000000000000
+ex. types-1.lab.test 52 400000000000000
+ex. types-1.lab.test 257 400000000000000
+ex. types-1.lab.test 24 400000000000000
+ex. types-1.lab.test 39 400000000000000
+ex. ok-1.lab.test 1 0
+ex. https-1.lab.test 65 400000000000000
+ex. https2-1.lab.test 65 400000000000000
+ex. https-1.lab.test 65 0
+exX ok-2.lab.test 1 0
+exX ok-2.lab.test 1 0
+exX nx-1.lab.test 1 0
+exS ok-3.lab.test 1 0
+exS ok-1.lab.test 1 0
+exC drop-1.lab.test 1 0
+exV ok-1.lab.test 1 0
+exR ok-1.lab.test 1 0
+exX ok_bad,name.lab.test 1 0
+ex. ok-1.lab.test 1 8
+w ok-1.lab.test. 1
+w _srv._tcp.ok-1.lab.test 1
+w _ok.lab.test 1
+w ok_.lab.test 1
+w ok-.lab.test 1
+w -ok.lab.test 1
+w ok..lab.test 1
+w .ok.lab.test 1
+w ok-a,b.lab.test 1
+w ok-a/b.lab.test 1
+w *.lab.test 1
+w ok-bücher.lab.test 1
+w bücher.lab.test 1
+w ok-münchen.bücher.test 1
+w ok-ÄÖ.lab.test 1
+w ok-UPPER.lab.test 1
+w 127.0.0.1 1
+w 1.2.3.4 1
+w ::1 1
+w 10.0.0 1
+w localhost 1
+w foo.localhost 1
+w ok-1.local 1
+w ok-1 1
+w ok-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.lab.test 1
+w ok-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.lab.test 1
+w ok-%41.lab.test 1
+w ok-a@b.lab.test 1
+w ok-a&b.lab.test 1
+w ok-xn--bcher-kva.lab.test 1
+w wpad.lab.test 1
+w _sip._udp.ok-1.lab.test 33
+w a.lab.test@x 16
+q ok-20.lab.test 1 2
+q tc-1.lab.test 1 1
+q tc-2.lab.test 1
+q big-1.lab.test 1 1
+q big-2.lab.test 1
+q ok-21.lab.test 1 1000
+q ok-1 1 1000
+q ok-22.lab.test 1 2000000
+q ok-23.lab.test 1 4000
+q ok-24.lab.test 28 4000

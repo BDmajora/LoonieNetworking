@@ -1,0 +1,13 @@
+add_library(mpssvc_policy OBJECT policy.c filter.c network.c)
+target_include_directories(mpssvc_policy PRIVATE ${REACTOS_SOURCE_DIR}/sdk/include)
+add_dependencies(mpssvc_policy psdk)
+
+add_rc_deps(mpssvc.rc ${CMAKE_CURRENT_SOURCE_DIR}/mpssvc.rc)
+add_executable(mpssvc mpssvc.c prompt.c mpssvc.rc $<TARGET_OBJECTS:mpssvc_policy>)
+target_include_directories(mpssvc PRIVATE ${REACTOS_SOURCE_DIR}/sdk/include)
+set_module_type(mpssvc win32cui UNICODE)
+target_link_libraries(mpssvc uuid)
+add_delay_importlibs(mpssvc comctl32 shlwapi version)
+add_importlibs(mpssvc fwpuclnt iphlpapi ole32 advapi32 user32 msvcrt kernel32)
+add_dependencies(mpssvc psdk)
+add_cd_file(TARGET mpssvc DESTINATION reactos/system32 FOR all)

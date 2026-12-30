@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+# PROJECT:     LoonieNetworking
+# LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
+# PURPOSE:     Add the lab network to any QEMU command
+# COPYRIGHT:   Copyright 2026 LoonieNetworking contributors
+import os, socket, sys
+a = sys.argv[1:]
+if os.environ.get('NETLAB'):
+    s = socket.socket(socket.AF_UNIX); s.connect(os.path.expandvars('$VM/net/run/tap.sock'))
+    _, f, _, _ = socket.recv_fds(s, 1, 1); os.set_inheritable(f[0], True)
+    a += ['-netdev', 'tap,id=lab,fd=%d' % f[0], '-device', os.environ.get('NICMODEL', 'e1000e') + ',netdev=lab,id=labnic,mac=52:54:00:09:00:02',
+          '-qmp', 'unix:' + os.path.expandvars('$VM/net/run/lab.qmp') + ',server,nowait']
+    if os.environ.get('NICDUMP'): a += ['-object','filter-dump,id=fd0,netdev=lab,maxlen=100,file='+os.environ['NICDUMP']]
+os.execv('/usr/bin/qemu-system-x86_64', ['qemu-system-x86_64'] + a)

@@ -1,0 +1,5 @@
+add_executable(rasapi32_apitest adapter.c phonebook.c testlist.c)
+set_module_type(rasapi32_apitest win32cui)
+target_link_libraries(rasapi32_apitest pseh)
+add_importlibs(rasapi32_apitest rasapi32 iphlpapi ws2_32 setupapi newdev ole32 advapi32 user32 msvcrt kernel32)
+add_rostests_file(TARGET rasapi32_apitest)

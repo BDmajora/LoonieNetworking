@@ -1,0 +1,64 @@
+s start
+p ra pfx=fd11::/64,c0,7200,3600
+w 300
+s ula 300ms
+w 2500
+s ula
+d fd11::1
+d fd99::1
+d 2001:db8:99::1
+d fe80::a
+p ra pfx=2001:db8:11::/64,c0,7200,3600 pfx=fd11::/64,c0,7200,3600 mtu=1400 hop=50 reach=20000 retr=2000 dns=600,fd99::1,2001:db8:99::1 dom=600,lab6.test route=2001:db8:99::/48,900,high mo=40
+w 5000
+s all
+d 2001:db8:99::1
+d fd99::1
+d 2002:909::1
+d ::ffff:10.9.0.1
+c 2001:db8:99::1 6100
+c fd99::1 6100
+c 10.9.0.1 6100
+c 2001:db8:99::1 6109
+c 2001:db8:77::1 6100
+o 10.9.0.1 2001:db8:99::1 fd99::1 2002:909::1 2001:db8:11::1 ::1 127.0.0.1 fe80::a 8.8.8.8
+p ra src=fe80::b life=1800 pref=high pfx=2001:db8:22::/64,c0,7200,3600
+w 3000
+s second router
+d 2001:db8:77::1
+d 2001:db8:22::1
+d 2001:db8:99::1
+o 2001:db8:99::1 2001:db8:22::1 fd99::1
+p ra src=fe80::b life=1800 pref=low pfx=2001:db8:22::/64,c0,7200,3600
+w 500
+s second router low
+d 2001:db8:77::1
+p ra src=fe80::b life=0 pfx=2001:db8:22::/64,c0,7200,0
+w 1000
+s second gone, prefix deprecated
+d 2001:db8:77::1
+d 2001:db8:22::1
+p ra pfx=2001:db8:22::/64,c0,0,0 route=2001:db8:99::/48,0,high dns=0,fd99::1 dom=0,lab6.test
+w 1000
+s prefix lifetime 0, route 0, dns 0
+p ra pfx=2001:db8:33::/64,80,7200,3600 pfx=2001:db8:44::/64,40,7200,3600 pfx=2001:db8:55::/56,c0,7200,3600 pfx=fe80::/64,c0,7200,3600 pfx=2001:db8:66::/64,c0,10,20
+w 3000
+s only on-link, only autoconf, 56 bits, link-local, valid below preferred
+p ra pfx=2001:db8:77::/64,c0,12,6 iphop=64
+w 1000
+s wrong hop limit
+p ra pfx=2001:db8:77::/64,c0,12,6
+w 2500
+s short lived
+w 6000
+s short lived deprecated
+w 6000
+s short lived expired
+p ra mtu=1000 hop=0 pfx=2001:db8:11::/64,c0,7200,3600
+w 500
+s mtu 1000 hop 0
+p ra mtu=9000 life=20 pfx=2001:db8:11::/64,c0,60,30
+w 500
+s mtu 9000, router 20s, prefix down to 60
+p ra life=9000 mo=80
+w 6000
+s managed

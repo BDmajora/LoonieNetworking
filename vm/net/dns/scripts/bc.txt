@@ -1,0 +1,57 @@
+q ok-1.lab.test 1
+q dropfirst-1.lab.test 1
+q ok-2.lab.test 1
+q drop1-1.lab.test 1
+q ok-3.lab.test 1
+q drop1-2.lab.test 1
+q slow-1.lab.test 1
+q slow5-1.lab.test 1
+q drop-1.lab.test 1
+q drop-1.lab.test 1
+q ok-4.lab.test 1
+g drop-2.lab.test 0
+q ok-5.lab.test 1
+q ok-1.lab.test 1
+q nx-1.lab.test 1
+s 100
+q nx-1.lab.test 1
+s 1000
+q nx-1.lab.test 1
+s 6000
+q nx-1.lab.test 1
+g nx-2.lab.test 0
+g nx-2.lab.test 0
+g nx-2.lab.test 2
+q nx-2.lab.test 1
+q servfail-1.lab.test 1
+q servfail-2.lab.test 1
+s 500
+q servfail-2.lab.test 1
+s 3000
+q servfail-3.lab.test 1
+g servfail-4.lab.test 0
+q notimp-2.lab.test 1
+q nodata-1.lab.test 1
+q nodata-1.lab.test 28
+s 3000
+q nodata-1.lab.test 1
+s 3000
+q nodata-1.lab.test 1
+s 10000
+q nodata-1.lab.test 1
+s 16000
+q nodata-1.lab.test 1
+q nodatabare-1.lab.test 1
+s 4000
+q nodatabare-1.lab.test 1
+s 7000
+q nodatabare-1.lab.test 1
+s 20000
+q nodatabare-1.lab.test 1
+g only6-1.lab.test 0
+g only6-1.lab.test 2
+g only6-1.lab.test 23
+g ok-6.lab.test 23
+g ok-7.lab.test 0
+g ok-7.lab.test 0
+!ipconfig /displaydns

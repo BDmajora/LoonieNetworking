@@ -1,0 +1,28 @@
+q txt2-1.lab.test 16
+q txt3-1.lab.test 16
+q extra-1.lab.test 1
+q extra-1.lab.test 1
+q extra-1.lab.test 28
+g extra-1.lab.test 0
+q ok-1.lab.test 33
+q ok-1.lab.test 15
+q https-1.lab.test 65
+q https-1.lab.test 64
+q https2-1.lab.test 65
+q raw-1.lab.test 4711
+q raw-1.lab.test 99
+q ok-1.lab.test 255
+q bare-1.lab.test 1
+g bare-1.lab.test 0
+q nodata-1.lab.test 1
+q nodata-1.lab.test 6
+q tcdead-1.lab.test 1
+q tcdead-1.lab.test 1
+q single 1
+q _srv._tcp.ok-1.lab.test 33
+q -ok-1.lab.test 1
+q ok-1.lab.test 1 100
+q ok-1.lab.test 1 1
+q ok-1.lab.test 1 4
+q ok-1.lab.test 1 2
+q ok-9.lab.test 1 2

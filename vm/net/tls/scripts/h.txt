@@ -1,0 +1,5 @@
+s good.lab.test 8440
+s3 good.lab.test 8440
+sa good.lab.test 8440
+h good.lab.test 8440 3300
+hr good.lab.test 8440 3300

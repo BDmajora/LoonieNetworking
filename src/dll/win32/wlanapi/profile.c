@@ -1,0 +1,326 @@
+/*
+ * Wireless LAN API (wlanapi.dll)
+ *
+ * Copyright 2009 Christoph von Wittich (Christoph@ApiViewer.de)
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ */
+
+
+/* INCLUDES ****************************************************************/
+#define WIN32_NO_STATUS
+#define _INC_WINDOWS
+#define COM_NO_WINDOWS_H
+#include <stdarg.h>
+#include <windef.h>
+#include <winbase.h>
+#include <wlansvc_c.h>
+
+DWORD
+WINAPI
+WlanDeleteProfile(IN HANDLE hClientHandle,
+                  IN const GUID *pInterfaceGuid,
+                  IN LPCWSTR strProfileName,
+                  PVOID pReserved)
+{
+    DWORD dwResult = ERROR_SUCCESS;
+
+    if ((pReserved != NULL) || (hClientHandle == NULL) || (pInterfaceGuid == NULL) || (strProfileName == NULL))
+        return ERROR_INVALID_PARAMETER;
+
+    RpcTryExcept
+    {
+        dwResult = _RpcDeleteProfile(hClientHandle, pInterfaceGuid, strProfileName);
+    }
+    RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+    {
+        dwResult = RpcExceptionCode();
+    }
+    RpcEndExcept;
+
+    return dwResult;
+}
+
+DWORD
+WINAPI
+WlanRenameProfile(IN HANDLE hClientHandle,
+                  IN const GUID *pInterfaceGuid,
+                  IN LPCWSTR strOldProfileName,
+                  IN LPCWSTR strNewProfileName,
+                  PVOID pReserved)
+{
+    DWORD dwResult = ERROR_SUCCESS;
+
+    if ((pReserved != NULL) || (hClientHandle == NULL) || (pInterfaceGuid == NULL) || (strOldProfileName == NULL) || (strNewProfileName == NULL))
+        return ERROR_INVALID_PARAMETER;
+
+    RpcTryExcept
+    {
+        dwResult = _RpcRenameProfile(hClientHandle, pInterfaceGuid, strOldProfileName, strNewProfileName);
+    }
+    RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+    {
+        dwResult = RpcExceptionCode();
+    }
+    RpcEndExcept;
+
+    return dwResult;
+}
+
+DWORD
+WINAPI
+WlanGetProfile(IN HANDLE hClientHandle,
+               IN const GUID *pInterfaceGuid,
+               IN LPCWSTR strProfileName,
+               PVOID pReserved,
+               OUT LPWSTR *pstrProfileXml,
+               DWORD *pdwFlags,
+               PDWORD pdwGrantedAccess)
+{
+    DWORD dwResult = ERROR_SUCCESS;
+    DWORD Flags = 0;
+
+    if ((pReserved != NULL) || (hClientHandle == NULL) || (pInterfaceGuid == NULL) || (pstrProfileXml  == NULL) || (strProfileName == NULL))
+        return ERROR_INVALID_PARAMETER;
+
+    *pstrProfileXml = NULL;
+    if (pdwFlags == NULL)
+        pdwFlags = &Flags;
+
+    RpcTryExcept
+    {
+        dwResult = _RpcGetProfile(hClientHandle,
+                                  pInterfaceGuid,
+                                  (LPWSTR)strProfileName,
+                                  pstrProfileXml,
+                                  pdwFlags,
+                                  pdwGrantedAccess);
+    }
+    RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+    {
+        dwResult = RpcExceptionCode();
+    }
+    RpcEndExcept;
+
+    return dwResult;
+}
+
+DWORD
+WINAPI
+WlanSetProfile(IN HANDLE hClientHandle,
+               IN const GUID *pInterfaceGuid,
+               IN DWORD dwFlags,
+               IN LPCWSTR strProfileXml,
+               LPCWSTR strAllUserProfileSecurity,
+               IN BOOL bOverwrite,
+               PVOID pReserved,
+               OUT DWORD *pdwReasonCode)
+{
+    DWORD dwResult = ERROR_SUCCESS;
+
+    if ((pReserved != NULL) || (hClientHandle == NULL) || (pInterfaceGuid == NULL) || (strProfileXml == NULL) || (pdwReasonCode == NULL))
+        return ERROR_INVALID_PARAMETER;
+
+    RpcTryExcept
+    {
+        dwResult = _RpcSetProfile(hClientHandle,
+                                  pInterfaceGuid,
+                                  dwFlags,
+                                  (LPWSTR)strProfileXml,
+                                  (LPWSTR)strAllUserProfileSecurity,
+                                  bOverwrite,
+                                  pdwReasonCode);
+    }
+    RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+    {
+        dwResult = RpcExceptionCode();
+    }
+    RpcEndExcept;
+
+    return dwResult;
+}
+
+DWORD
+WINAPI
+WlanGetProfileCustomUserData(IN HANDLE hClientHandle,
+                             IN const GUID *pInterfaceGuid,
+                             IN LPCWSTR strProfileName,
+                             PVOID pReserved,
+                             OUT DWORD *pdwDataSize,
+                             OUT PBYTE *ppData)
+{
+    DWORD dwResult;
+
+    if ((pReserved != NULL) || (hClientHandle == NULL) || (pInterfaceGuid == NULL) || (strProfileName == NULL) ||
+        (pdwDataSize == NULL) || (ppData == NULL))
+        return ERROR_INVALID_PARAMETER;
+
+    *pdwDataSize = 0;
+    *ppData = NULL;
+
+    RpcTryExcept
+    {
+        dwResult = _RpcGetProfileCustomUserData(hClientHandle, pInterfaceGuid, (wchar_t *)strProfileName, pdwDataSize, ppData);
+    }
+    RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+    {
+        dwResult = RpcExceptionCode();
+    }
+    RpcEndExcept;
+
+    return dwResult;
+}
+
+DWORD
+WINAPI
+WlanSetProfileCustomUserData(IN HANDLE hClientHandle,
+                             IN const GUID *pInterfaceGuid,
+                             IN LPCWSTR strProfileName,
+                             IN DWORD dwDataSize,
+                             IN const PBYTE pData,
+                             PVOID pReserved)
+{
+    DWORD dwResult;
+
+    if ((pReserved != NULL) || (hClientHandle == NULL) || (pInterfaceGuid == NULL) || (strProfileName == NULL))
+        return ERROR_INVALID_PARAMETER;
+
+    if ((dwDataSize != 0) && (pData == NULL))
+        return ERROR_INVALID_PARAMETER;
+
+    RpcTryExcept
+    {
+        dwResult = _RpcSetProfileCustomUserData(hClientHandle, pInterfaceGuid, (wchar_t *)strProfileName, dwDataSize, pData);
+    }
+    RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+    {
+        dwResult = RpcExceptionCode();
+    }
+    RpcEndExcept;
+
+    return dwResult;
+}
+
+DWORD
+WINAPI
+WlanGetProfileList(IN HANDLE hClientHandle,
+                   IN const GUID *pInterfaceGuid,
+                   PVOID pReserved,
+                   OUT PWLAN_PROFILE_INFO_LIST *ppProfileList)
+{
+    DWORD dwResult = ERROR_SUCCESS;
+
+    if ((pReserved != NULL) || (hClientHandle == NULL) || (pInterfaceGuid == NULL) || (ppProfileList  == NULL))
+        return ERROR_INVALID_PARAMETER;
+
+    *ppProfileList = NULL;
+
+    RpcTryExcept
+    {
+        dwResult = _RpcGetProfileList(hClientHandle, pInterfaceGuid, ppProfileList);
+    }
+    RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+    {
+        dwResult = RpcExceptionCode();
+    }
+    RpcEndExcept;
+
+    return dwResult;
+}
+
+DWORD
+WINAPI
+WlanSetProfileList(IN HANDLE hClientHandle,
+                   IN const GUID *pInterfaceGuid,
+                   DWORD dwItems,
+                   IN LPCWSTR *strProfileNames,
+                   PVOID pReserved)
+{
+    DWORD dwResult;
+
+    if ((pReserved != NULL) || (hClientHandle == NULL) || (pInterfaceGuid == NULL) || (strProfileNames  == NULL) || (dwItems == 0))
+        return ERROR_INVALID_PARAMETER;
+
+    RpcTryExcept
+    {
+        dwResult = _RpcSetProfileList(hClientHandle, pInterfaceGuid, dwItems, (WLANSVC_NAME *)strProfileNames);
+    }
+    RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+    {
+        dwResult = RpcExceptionCode();
+    }
+    RpcEndExcept;
+
+    return dwResult;
+}
+
+DWORD
+WINAPI
+WlanSetProfilePosition(IN HANDLE hClientHandle,
+                       IN const GUID *pInterfaceGuid,
+                       IN LPCWSTR strProfileName,
+                       IN DWORD dwPosition,
+                       PVOID pReserved)
+{
+    DWORD dwResult;
+
+    if ((pReserved != NULL) || (hClientHandle == NULL) || (pInterfaceGuid == NULL) || (strProfileName == NULL))
+        return ERROR_INVALID_PARAMETER;
+
+    RpcTryExcept
+    {
+        dwResult = _RpcSetProfilePosition(hClientHandle, pInterfaceGuid, (wchar_t *)strProfileName, dwPosition);
+    }
+    RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+    {
+        dwResult = RpcExceptionCode();
+    }
+    RpcEndExcept;
+
+    return dwResult;
+}
+
+DWORD
+WINAPI
+WlanSaveTemporaryProfile(IN HANDLE hClientHandle,
+                         IN const GUID *pInterfaceGuid,
+                         IN LPCWSTR strProfileName,
+                         IN LPCWSTR strAllUserProfileSecurity,
+                         IN DWORD dwFlags,
+                         IN BOOL bOverWrite,
+                         PVOID pReserved)
+{
+    DWORD dwResult;
+
+    if ((pReserved != NULL) || (hClientHandle == NULL) || (pInterfaceGuid == NULL) || (strProfileName == NULL))
+        return ERROR_INVALID_PARAMETER;
+
+    RpcTryExcept
+    {
+        dwResult = _RpcSaveTemporaryProfile(hClientHandle,
+                                            pInterfaceGuid,
+                                            (wchar_t *)strProfileName,
+                                            (wchar_t *)strAllUserProfileSecurity,
+                                            dwFlags,
+                                            bOverWrite);
+    }
+    RpcExcept(EXCEPTION_EXECUTE_HANDLER)
+    {
+        dwResult = RpcExceptionCode();
+    }
+    RpcEndExcept;
+
+    return dwResult;
+}

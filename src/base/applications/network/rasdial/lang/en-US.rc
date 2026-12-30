@@ -1,0 +1,21 @@
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+STRINGTABLE
+BEGIN
+    IDS_USAGE "USAGE:\n\
+\trasdial entryname [username [password|*]] [/DOMAIN:domain]\n\
+\t\t[/PHONE:phonenumber] [/CALLBACK:callbacknumber]\n\
+\t\t[/PHONEBOOK:phonebookfile] [/PREFIXSUFFIX]\n\n\
+\trasdial [entryname] /DISCONNECT\n\n\
+\trasdial\n\n"
+    IDS_NO_CONNECTIONS "No connections\n"
+    IDS_CONNECTED_TO "Connected to\n"
+    IDS_COMPLETED "Command completed successfully.\n"
+    IDS_CONNECTING "Connecting to %s...\n"
+    IDS_VERIFYING "Verifying username and password...\n"
+    IDS_REGISTERING "Registering your computer on the network...\n"
+    IDS_SUCCESS "Successfully connected to %s.\n"
+    IDS_ALREADY "You are already connected to %s.\n"
+    IDS_PASSWORD "Password:"
+    IDS_ERROR "\nRemote Access error %lu - %s\n"
+END

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LoonieNetworking: A Windows-Compatible Network Stack Measured Against Windows 11</title>
+<style>
+@page { size: A4; margin: 17mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+body { font: 9.4pt/1.33 "Liberation Serif", "Times New Roman", serif; color: #000; margin: 0; hyphens: auto; }
+.bar { display: flex; justify-content: space-between; border-top: 1.6pt solid #000; border-bottom: .5pt solid #000; padding: 3pt 0; font-size: 8.2pt; }
+h1 { font-size: 18.5pt; line-height: 1.16; text-align: center; margin: 17pt 24pt 8pt; hyphens: none; }
+.auth { text-align: center; font-size: 11pt; margin: 0; } .aff { text-align: center; font-style: italic; font-size: 9pt; margin: 2pt 0 12pt; }
+.abs { margin: 0 26pt 4pt; font-size: 9pt; text-align: justify; } .abs p { margin: 0 0 4pt; }
+.rule { border-bottom: .5pt solid #000; margin: 8pt 0 10pt; }
+.cols { column-count: 2; column-gap: 7mm; text-align: justify; }
+h2 { font-size: 10.6pt; margin: 10pt 0 3pt; text-align: left; break-after: avoid; hyphens: none; }
+h3 { font-size: 9.4pt; font-style: italic; margin: 7pt 0 2pt; text-align: left; break-after: avoid; hyphens: none; }
+.cols > h2:first-child { margin-top: 0; }
+p { margin: 0 0 4.5pt; orphans: 2; widows: 2; }
+table { border-collapse: collapse; width: 100%; font-size: 8.1pt; line-height: 1.22; border-top: 1pt solid #000; border-bottom: 1pt solid #000; text-align: left; hyphens: none; }
+th { border-bottom: .5pt solid #000; font-weight: bold; } th, td { padding: 1.8pt 4pt 1.8pt 0; vertical-align: top; } .n { text-align: right; padding-right: 0; padding-left: 5pt; white-space: nowrap; }
+tr.sum td { border-top: .5pt solid #000; }
+figure { margin: 7pt 0 9pt; break-inside: avoid; } figcaption { font-size: 8.3pt; line-height: 1.25; margin: 0 0 3pt; text-align: left; } figure.pic figcaption { margin: 4pt 0 0; }
+svg { width: 100%; height: auto; display: block; } svg text { font-family: "Liberation Sans", Arial, sans-serif; }
+ol.ref { padding: 0; margin: 0; list-style: none; font-size: 8.1pt; line-height: 1.24; text-align: left; hyphens: none; } ol.ref li { padding-left: 16pt; text-indent: -16pt; margin-bottom: 2.4pt; overflow-wrap: anywhere; }
+code { font-family: "Liberation Mono", monospace; font-size: .86em; hyphens: none; overflow-wrap: anywhere; }
+.keep { break-inside: avoid; }
+ul { margin: 0 0 5pt; padding-left: 12pt; } li { margin-bottom: 1.5pt; }
+</style></head><body>
+<div class="bar"><span><b>LoonieNetworking Technical Report</b> No. 1</span><span>30 December 2026</span><span>Not peer reviewed</span></div>
+<h1>LoonieNetworking: A Windows-Compatible Network Stack Measured Against Windows 11</h1>
+<p class="auth">The LoonieNetworking contributors</p><p class="aff">Based on LiberNT and other open source projects credited in the text</p>
+<div class="abs"><p><b>Abstract.</b> LiberNT, a free NT operating system, had a network stack that was slow, lost data under load and made web browsers hang. We describe its revision, from the card drivers to the libraries that programs call, and a new implementation of the four VPN protocols built into Windows. Small laboratories run the same probes on LiberNT and on Windows 11, against servers that misbehave on request. Differences were reduced to tests that fail before a fix and pass after it. In virtual machines, downloads became 7.7 times faster and exceed those of Windows 11; uploads became 4 times faster and reach two thirds. Loss in a fast UDP stream fell from 98 % to zero. The compared tests now agree with Windows 11. VPN connections report the same steps in the same order as Windows, with documented exceptions. Wi-Fi with company logins is missing, and nothing has been tried on real network hardware.</p>
+<p><b>Keywords:</b> network stack, virtual private networks, operating system compatibility, differential testing</p></div>
+<div class="rule"></div>
+<div class="cols">
+<h2>1. Introduction</h2>
+<p>LiberNT [1] aims to run Windows programs and drivers. Programs notice a network stack through its results, its error codes and its timing, and few of these are fully documented. Users noticed it too: Firefox stopped while loading pages, and the update of Steam hung.</p>
+<p>Earlier reports covered graphics libraries [2], the graphics kernel [3], the compositor [4] and a hypervisor [5]. This one covers the network. It contributes:</p>
+<ul><li>laboratories that compare name lookup, address assignment, firewall, TLS, IPv6, sleep and VPN between the two systems without root rights;</li><li>a revised stack, with results before and after;</li><li>a VPN service for SSTP, IKEv2, L2TP/IPsec and PPTP, with its driver, programming interface and command;</li><li>recorded behaviour of Windows 11 where documents are silent.</li></ul>
+<h2>2. Method</h2>
+<p>Windows 11 was treated as a black box. Only outputs, error codes, times and packets were recorded; its code was not read. Each run used a throwaway copy of the disk.</p>
+<p>A laboratory consists of a probe in the guest and a server on the host. The server takes faults as options: it can stay silent, refuse, answer wrongly or renew keys at a bad moment. The probe prints what the system reports and the server logs what it receives, so both sides of a difference are visible.</p>
+<p>For a difference we wrote a test that fails, then the fix. Races cannot be shown on demand by a machine. For those, the driver’s source is compiled on the host and the bad order of events is forced.</p>
+<h2>3. TCP/IP and Sockets</h2>
+<p>The TCP core is lwIP [6]. It now finds losses by time and selective acknowledgements [7], grows its window with the CUBIC rule [8], and chooses connection numbers and ports that outsiders cannot guess [9]. The UDP queue was replaced; the old one dropped 98 % of a fast stream. The Intel driver got new ring handling and an adaptive interrupt rate.</p>
+<figure><figcaption><b>Figure 1.</b> Speed between a virtual machine and its host. Middle of the measured ranges.</figcaption><svg viewBox="0 0 330 131"><text x="0" y="23" font-size="9" font-weight="bold">Download, Mbit/s</text><text x="0" y="37" font-size="8.2">Windows 11</text><rect x="70" y="29" width="141.7" height="9" fill="#9a9a9a"/><text x="215.7" y="37" font-size="8.2">4,424</text><text x="0" y="49.5" font-size="8.2">Before</text><rect x="70" y="41.5" width="23.4" height="9" fill="#d9d9d9"/><text x="97.4" y="49.5" font-size="8.2">731</text><text x="0" y="62.0" font-size="8.2">After</text><rect x="70" y="54.0" width="180.0" height="9" fill="#1f4e79"/><text x="254.0" y="62.0" font-size="8.2">5,621</text><text x="0" y="81.5" font-size="9" font-weight="bold">Upload, Mbit/s</text><text x="0" y="95.5" font-size="8.2">Windows 11</text><rect x="70" y="87.5" width="114.5" height="9" fill="#9a9a9a"/><text x="188.5" y="95.5" font-size="8.2">3,575</text><text x="0" y="108.0" font-size="8.2">Before</text><rect x="70" y="100.0" width="19.0" height="9" fill="#d9d9d9"/><text x="93.0" y="108.0" font-size="8.2">592</text><text x="0" y="120.5" font-size="8.2">After</text><rect x="70" y="112.5" width="76.2" height="9" fill="#1f4e79"/><text x="150.2" y="120.5" font-size="8.2">2,381</text></svg></figure>
+<p>Two faults explained the browser. <code>select()</code>, the call with which programs wait for many connections, handled a fixed number of sockets and listed duplicates twice. And a connection that was closed and opened again on the same port could stall. After the fixes, 14 public sites loaded in Firefox 162 in 0.5 to 6 s.</p>
+<p>Steam’s hang was not a network fault. Its update is a single file system transaction of 18,773 steps, each written to disk separately. Sorting and batching them cut 155 s to 9 s.</p>
+<figure><figcaption><b>Table 1.</b> Results of the same test programs, as checks / failures.</figcaption><table><tr><th>Test</th><th class=n>Windows 11</th><th class=n>Before</th><th class=n>After</th></tr><tr><td>many_connections</td><td class=n>73 / 0</td><td class=n>9 / 1</td><td class=n>73 / 0</td></tr><tr><td>select_many</td><td class=n>38 / 0</td><td class=n>38 / 17</td><td class=n>38 / 0</td></tr><tr><td>connect_select</td><td class=n>2081 / 0</td><td class=n>245 / 3</td><td class=n>2081 / 0</td></tr><tr><td>reconnect_same_port</td><td class=n>10031 / 0</td><td class=n>49 / 3</td><td class=n>10031 / 0</td></tr><tr><td>DNS Message</td><td class=n>197 / 0</td><td class=n>28 / 27</td><td class=n>197 / 0</td></tr><tr><td>getaddrinfo</td><td class=n>906 / 0</td><td class=n>838 / 16</td><td class=n>906 / 0</td></tr><tr><td>AddressSelection</td><td class=n>171 / 0</td><td class=n>32 / 4</td><td class=n>229 / 0</td></tr><tr><td>SchannelSession</td><td class=n>250 / 0</td><td class=n>208 / 94</td><td class=n>250 / 0</td></tr><tr><td>ChainRevocation</td><td class=n>4920 / 0</td><td class=n>5178 / 1567</td><td class=n>5178 / 0</td></tr><tr><td>FirewallLegacy</td><td class=n>192 / 0</td><td class=n>178 / 110</td><td class=n>229 / 0</td></tr><tr><td>WlanConnectionEvents</td><td class=n>87 / 0</td><td class=n>81 / 38</td><td class=n>87 / 0</td></tr><tr><td>WlanProfileXml</td><td class=n>89 / 0</td><td class=n>101 / 41</td><td class=n>89 / 0</td></tr><tr><td>Phonebook</td><td class=n>669 / 0</td><td class=n>stops, function missing</td><td class=n>669 / 0</td></tr></table></figure>
+<h2>4. Names, Addresses, Firewall and TLS</h2>
+<p>Name lookup was rewritten around one shared cache, and simultaneous equal questions share one query. The address client follows the retry, renewal and conflict behaviour seen on Windows. IPv6 routers are honoured, and source addresses are chosen by the published rules [10].</p>
+<p>The firewall remembers connections and drops what no rule allows. TLS 1.3 [11] is on by default. Certificates are checked for name, purpose, dates, constraints and, when asked, revocation; before, most revocation checks failed.</p>
+<h2>5. Wi-Fi and Sleep</h2>
+<p>A virtual Wi-Fi card with its own access points makes tests repeatable. The same driver runs on Windows 11, whose Wi-Fi service then served as the reference. Events, profiles, automatic joining and roaming now agree in the tests.</p>
+<p>After sleep, the network used to be dead. Cards are now programmed again, and an open TCP connection continues after waking. This was tested with four card types. The Wi-Fi service joins its network about 1.5 s after waking.</p>
+<h2>6. Virtual Private Networks</h2>
+<p>LiberNT had empty functions in place of a VPN client. The new one has three parts: a driver that presents a network card, a service that speaks the protocols, and the library with which programs dial (Figure 2).</p>
+<figure><figcaption><b>Figure 2.</b> The way of a packet through a VPN connection.</figcaption><svg viewBox="0 0 330 150"><defs><marker id="a" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6z"/></marker></defs><rect x="5" y="5" width="90" height="20" fill="#fff" stroke="#000" stroke-width=".7"/><text x="50.0" y="18" font-size="8.4" text-anchor="middle">Program</text><rect x="5" y="45" width="90" height="20" fill="#fff" stroke="#000" stroke-width=".7"/><text x="50.0" y="58" font-size="8.4" text-anchor="middle">afd, tcpip</text><rect x="5" y="85" width="90" height="20" fill="#dbe6f1" stroke="#000" stroke-width=".7"/><text x="50.0" y="98" font-size="8.4" text-anchor="middle">rasvpn (new)</text><rect x="125" y="85" width="90" height="20" fill="#dbe6f1" stroke="#000" stroke-width=".7"/><text x="170.0" y="98" font-size="8.4" text-anchor="middle">rasman (new)</text><rect x="125" y="45" width="90" height="20" fill="#fff" stroke="#000" stroke-width=".7"/><text x="170.0" y="58" font-size="8.4" text-anchor="middle">afd, tcpip</text><rect x="125" y="5" width="90" height="20" fill="#fff" stroke="#000" stroke-width=".7"/><text x="170.0" y="18" font-size="8.4" text-anchor="middle">Card driver</text><rect x="240" y="5" width="85" height="20" fill="#fff" stroke="#000" stroke-width=".7"/><text x="282.5" y="18" font-size="8.4" text-anchor="middle">VPN server</text><line x1="50" y1="25" x2="50" y2="44" stroke="#000" stroke-width=".8" marker-end="url(#a)"/><line x1="50" y1="65" x2="50" y2="84" stroke="#000" stroke-width=".8" marker-end="url(#a)"/><line x1="95" y1="95" x2="124" y2="95" stroke="#000" stroke-width=".8" marker-end="url(#a)"/><line x1="170" y1="85" x2="170" y2="66" stroke="#000" stroke-width=".8" marker-end="url(#a)"/><line x1="170" y1="45" x2="170" y2="26" stroke="#000" stroke-width=".8" marker-end="url(#a)"/><line x1="215" y1="15" x2="239" y2="15" stroke="#000" stroke-width=".8" marker-end="url(#a)"/><text x="5" y="125" font-size="8.2">A packet of the program goes to the virtual card. The service</text><text x="5" y="136" font-size="8.2">encrypts it and sends it to the server as a packet of its own.</text></svg></figure>
+<p>SSTP [12] runs inside TLS 1.3. IKEv2 [13] sets up IPsec keys and follows the computer to another network [14]. L2TP/IPsec [15] and PPTP [16] serve older servers. PPTP’s encryption is weak and is supported only for compatibility.</p>
+<figure><figcaption><b>Table 2.</b> VPN protocols. Speeds down / up in Mbit/s through a tunnel to the host.</figcaption><table><tr><th>Protocol</th><th class=n>Server faults tried</th><th class=n>Windows 11</th><th class=n>LiberNT</th></tr><tr><td>SSTP</td><td class=n>25</td><td class=n>565 / 671</td><td class=n>413 / 447</td></tr><tr><td>IKEv2</td><td class=n>33</td><td class=n>244–488 / 173–299</td><td class=n>244–467 / 255–316</td></tr><tr><td>L2TP/IPsec</td><td class=n>29</td><td class=n>429–488 / 299–488</td><td class=n>290–316 / 158–168</td></tr><tr><td>PPTP</td><td class=n>13</td><td class=n>370 / 326</td><td class=n>176 / 283</td></tr></table></figure>
+<p>With the automatic type, Windows tries the chosen protocol first, then IKEv2 and others, and remembers the one that worked. LiberNT does the same. A silent IKEv2 server blocks Windows for over 7 minutes; LiberNT moves on after 5 s.</p>
+<p>The comparison also found a security fault in our client. When a server offered no login at all, it connected. Windows does so only over SSTP, where a certificate has proved the server. LiberNT now ends such L2TP and PPTP connections as well.</p>
+<h2>7. Races in Attaching a Card</h2>
+<p>A test that creates a VPN card failed in one of four runs. Three independent races let the news “the link is up” get lost. The TCP/IP driver ignored it while it was still attaching. The driver layer took its list of listeners before a new one was entered. The interface library recorded the current state before it had subscribed to changes. Each has a host test that forces the order. A fourth fault was in the test: it waited for a read that had already been refused. Afterwards the test passed 40 times in a row.</p>
+<h2>8. Differences and Limits</h2>
+<figure><figcaption><b>Table 3.</b> Differences kept on purpose.</figcaption><table><tr><th>Subject</th><th>LiberNT</th><th>Windows 11</th></tr><tr><td>Cable pulled for a moment</td><td>TCP survives</td><td>TCP ends</td></tr><tr><td>Wrong VPN password</td><td>691, access denied</td><td>628, terminated</td></tr><tr><td>IKEv2 server silent</td><td>Next type after 5 s</td><td>Over 7 minutes</td></tr><tr><td>PPTP with 2 % loss</td><td>Stays up</td><td>Lost</td></tr><tr><td>Lost Wi-Fi link</td><td>Reported at once</td><td>After 10 s</td></tr></table></figure>
+<p>Uploads and L2TP remain slower than on Windows. WPA2/WPA3-Enterprise and older or open encrypted Wi-Fi modes are missing, as are smart card logins for VPN, the old dial dialogs, DNS over HTTPS and hibernation.</p>
+<p>A virtual machine proves protocol and program behaviour only. <b>No real card, radio, router or commercial VPN server was used.</b> Drivers of other VPN vendors were not tried. The VPN server is our own, so a misreading of a standard could hide on both sides; Windows 11 accepting the same server reduces that risk. The cryptographic code of the VPN service has had no outside review.</p>
+<h2>9. Conclusion</h2>
+<p>Asking two systems the same questions, with a server that misbehaves on request, turned a vague complaint, “the network is slow and unpredictable”, into faults that could be fixed and kept fixed. In virtual machines the result behaves like Windows 11 in nearly all cases compared. The next step is real hardware.</p>
+<h2>Acknowledgements and AI Use</h2>
+<p>The work builds on LiberNT, ReactOS, Wine, lwIP and Mbed TLS. AI tools were used for code, tests and this text. No leaked source was used.</p>
+<h2>References</h2>
+<ol class="ref">
+<li>[1] LiberNT contributors. <i>LiberNT</i>. github.com/LiberNT/LiberNT.</li>
+<li>[2] <i>LoonieDX Technical Report</i>. github.com/BDmajora/LoonieDX, 2026.</li>
+<li>[3] <i>LoonieWDDM Technical Report</i>. github.com/BDmajora/LoonieWDDM, 2026.</li>
+<li>[4] <i>LoonieDWM Technical Report</i>. github.com/BDmajora/LoonieDWM, 2026.</li>
+<li>[5] <i>Loonie-V Technical Report</i>. github.com/BDmajora/Loonie-V, 2026.</li>
+<li>[6] lwIP developers. <i>lwIP, a lightweight TCP/IP stack</i>. savannah.nongnu.org/projects/lwip.</li>
+<li>[7] Y. Cheng et al. <i>The RACK-TLP Loss Detection Algorithm for TCP</i>. RFC 8985, 2021.</li>
+<li>[8] L. Xu et al. <i>CUBIC for Fast and Long-Distance Networks</i>. RFC 9438, 2023.</li>
+<li>[9] F. Gont, S. Bellovin. <i>Defending against Sequence Number Attacks</i>. RFC 6528, 2012.</li>
+<li>[10] D. Thaler et al. <i>Default Address Selection for IPv6</i>. RFC 6724, 2012.</li>
+<li>[11] E. Rescorla. <i>The Transport Layer Security (TLS) Protocol Version 1.3</i>. RFC 8446, 2018.</li>
+<li>[12] Microsoft. <i>[MS-SSTP]: Secure Socket Tunneling Protocol</i>. Open Specifications.</li>
+<li>[13] C. Kaufman et al. <i>Internet Key Exchange Protocol Version 2</i>. RFC 7296, 2014.</li>
+<li>[14] P. Eronen. <i>IKEv2 Mobility and Multihoming Protocol (MOBIKE)</i>. RFC 4555, 2006.</li>
+<li>[15] B. Patel et al. <i>Securing L2TP using IPsec</i>. RFC 3193, 2001.</li>
+<li>[16] K. Hamzeh et al. <i>Point-to-Point Tunneling Protocol (PPTP)</i>. RFC 2637, 1999.</li>
+</ol>
+</div></body></html>

@@ -1,0 +1,139 @@
+/*
+ * PROJECT:     LiberNT Remote Access Connection Manager
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     Private interface between rasapi32.dll and the service
+ * COPYRIGHT:   Copyright 2026 LiberNT
+ */
+
+#include <ms-dtyp.idl>
+
+cpp_quote("#define RASRPC_PROTSEQ      L\"ncalrpc\"")
+cpp_quote("#define RASRPC_ENDPOINT     L\"libernt-rasman\"")
+cpp_quote("#define RASRPC_ALL          ((ULONG)-1)")
+cpp_quote("#define RASRPC_EVENT_LAST   1")
+cpp_quote("#define RASRPC_CREDENTIALS_EXIST 0x80000000")
+cpp_quote("#define RASRPC_HIDDEN       L\"****************\"")
+
+typedef struct _RASRPC_DIAL
+{
+    wchar_t Entry[257];
+    wchar_t Phonebook[261];
+    wchar_t Server[257];
+    wchar_t DeviceName[129];
+    wchar_t User[257];
+    wchar_t Password[257];
+    wchar_t Domain[257];
+    wchar_t PreSharedKey[257];
+    wchar_t DnsSuffix[257];
+    GUID EntryId;
+    ULONG Strategy;             /* VS_* */
+    ULONG Options;              /* RASEO_* */
+    ULONG Options2;             /* RASEO2_* */
+    ULONG Encryption;           /* ET_* */
+    ULONG Protocols;            /* RASNP_* */
+    ULONG CustomAuth;           /* EAP type */
+    ULONG Address;              /* network byte order, zero for what the server gives */
+    ULONG Dns[2];
+    ULONG Wins[2];
+    ULONG Metric;
+    ULONG Metric6;
+    ULONG OutageTime;           /* seconds a tunnel outlives its network */
+    ULONG IdleSeconds;
+    ULONG EntryFlags;           /* RASCF_* */
+} RASRPC_DIAL;
+
+typedef struct _RASRPC_CREDENTIALS
+{
+    ULONG Mask;                 /* RASCM_*, and RASRPC_CREDENTIALS_EXIST in an answer */
+    wchar_t User[257];
+    wchar_t Password[257];      /* the pre-shared key where the mask asks for that */
+    wchar_t Domain[257];
+} RASRPC_CREDENTIALS;
+
+typedef struct _RASRPC_EVENT
+{
+    ULONG State;                /* RASCS_* */
+    ULONG Error;
+    ULONG Flags;                /* RASRPC_EVENT_LAST: nothing follows */
+} RASRPC_EVENT;
+
+typedef struct _RASRPC_CONNECTION
+{
+    ULONG Id;
+    wchar_t Entry[257];
+    wchar_t Phonebook[261];
+    wchar_t DeviceName[129];
+    GUID EntryId;
+    ULONG64 LogonId;
+    GUID CorrelationId;
+    ULONG Flags;
+} RASRPC_CONNECTION;
+
+typedef struct _RASRPC_STATUS
+{
+    ULONG State;
+    ULONG SubState;
+    ULONG Error;
+    wchar_t DeviceName[129];
+    wchar_t Server[257];
+    BYTE Local[28];             /* SOCKADDR_IN or SOCKADDR_IN6 */
+    BYTE Remote[28];
+    GUID Interface;
+    ULONG64 BytesSent;
+    ULONG64 BytesReceived;
+    ULONG64 PacketsSent;
+    ULONG64 PacketsReceived;
+    ULONG64 LinkSpeed;
+    ULONG Duration;
+    ULONG Protocol;             /* VS_* of the tunnel in use */
+    ULONG Ipv4Error;
+    ULONG Ipv6Error;
+    ULONG CcpError;
+    ULONG Address;
+    ULONG PeerAddress;
+    BYTE InterfaceId[8];
+    BYTE PeerInterfaceId[8];
+    BYTE Address6[16];
+    BYTE PeerAddress6[16];
+    ULONG AuthProtocol;
+    ULONG AuthData;
+    ULONG EapType;
+    ULONG LcpOptions;
+    ULONG PeerLcpOptions;
+    ULONG CcpAlgorithm;
+    ULONG CcpOptions;
+    ULONG Encryption;           /* RASIKEv2 names, zero for a PPP tunnel */
+    char Reply[128];
+} RASRPC_STATUS;
+
+[
+    uuid(ead16298-1503-47a9-a2d0-9a4bd512ee00),
+    version(1.0),
+    pointer_default(unique)
+#ifndef __midl
+    ,explicit_handle
+#endif
+]
+interface rasman
+{
+    /* Index is the first event of this call: dialing what is connected already shows only that it is */
+    DWORD RasRpcDial([in] handle_t Binding, [in, ref] RASRPC_DIAL *Dial, [out, ref] ULONG *Id, [out, ref] ULONG *Index);
+
+    /* Waits until the connection has had more than Index events and returns that one */
+    DWORD RasRpcEvent([in] handle_t Binding, [in] ULONG Id, [in] ULONG Index, [out, ref] RASRPC_EVENT *Event);
+
+    DWORD RasRpcHangUp([in] handle_t Binding, [in] ULONG Id);
+
+    DWORD RasRpcEnumerate([in] handle_t Binding, [out, ref] ULONG *Count, [out, size_is(, *Count)] RASRPC_CONNECTION **List);
+
+    DWORD RasRpcStatus([in] handle_t Binding, [in] ULONG Id, [out, ref] RASRPC_STATUS *Status);
+
+    DWORD RasRpcClearStatistics([in] handle_t Binding, [in] ULONG Id);
+
+    /* Counts of what happened to one connection or to all; waits until one of them differs from the caller's */
+    DWORD RasRpcChanges([in] handle_t Binding, [in] ULONG Id, [in, out, ref] ULONG *Connected, [in, out, ref] ULONG *Disconnected);
+
+    /* The saved credentials of a phonebook entry belong to the caller. A password goes in and never comes out */
+    DWORD RasRpcSetCredentials([in] handle_t Binding, [in, ref] GUID *Entry, [in, ref] RASRPC_CREDENTIALS *Credentials, [in] BOOL Clear);
+    DWORD RasRpcGetCredentials([in] handle_t Binding, [in, ref] GUID *Entry, [in, out, ref] RASRPC_CREDENTIALS *Credentials);
+}

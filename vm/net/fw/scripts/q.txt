@@ -1,0 +1,18 @@
+== quick
+dump
+sh netsh advfirewall show currentprofile
+sh netsh advfirewall show allprofiles state
+set nonotify 1
+listen 5001
+rule proto=6 lp=5001
+rule dir=in
+w 2000
+mine
+p tcp ME 5001
+sh netsh advfirewall firewall show rule name=fwprobe0
+sh netstat -ano -p tcp
+del
+set enabled 0
+w 2000
+p tcp ME 5001
+sh wevtutil qe "Microsoft-Windows-Windows Firewall With Advanced Security/Firewall" /c:12 /rd:true /f:text
